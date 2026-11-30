@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<title>Бобруйская крепость — энциклопедия памятников Беларуси</title></head>
+<body>
+<header class="hero small">
+<a class="back" href="/">← Все памятники</a>
+<h1>Бобруйская крепость</h1>
+<p class="subtitle">г. Бобруйск, Могилёвская область</p>
+</header>
+<main class="article">
+<div class="gallery" id="gallery">
+<div class="gallery-main">
+<img id="gimg" src="/img/bobruisk-1.jpg" alt="Бобруйская крепость">
+<button class="gnav prev" onclick="showPhoto(cur-1)" aria-label="Назад">‹</button>
+<button class="gnav next" onclick="showPhoto(cur+1)" aria-label="Вперёд">›</button>
+<span class="gcount" id="gcount">1 / 3</span>
+</div>
+<div class="thumbs">
+<img class="thumb active" data-i="0" src="/img/bobruisk-1.jpg" onclick="showPhoto(0)" alt="фото 1">
+<img class="thumb" data-i="1" src="/img/bobruisk-2.jpg" onclick="showPhoto(1)" alt="фото 2">
+<img class="thumb" data-i="2" src="/img/bobruisk-3.jpg" onclick="showPhoto(2)" alt="фото 3">
+</div>
+</div>
+<script>
+const photos=['/img/bobruisk-1.jpg','/img/bobruisk-2.jpg','/img/bobruisk-3.jpg'];
+let cur=0;
+function showPhoto(i){
+  if(photos.length<2)return;
+  cur=(i+photos.length)%photos.length;
+  document.getElementById('gimg').src=photos[cur];
+  document.getElementById('gcount').textContent=(cur+1)+' / '+photos.length;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('active',+t.dataset.i===cur));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')showPhoto(cur-1);
+  if(e.key==='ArrowRight')showPhoto(cur+1);
+});
+</script>
+<table class="facts-table">
+<tr><th>Категория</th><td>Крепости</td></tr>
+<tr><th>Год постройки</th><td>XIX век (1810–1820-е гг.)</td></tr>
+<tr><th>Статус</th><td>Руины bastionов, музей</td></tr>
+</table>
+<div class="text">
+<p>Крепость строилась по указу Александра I как часть системы обороны западных границ.</p>
+<p>В 1812 году крепость выдержала осаду войск Наполеона.</p>
+<p>Сегодня на территории bastionов размещается музей и проходят исторические реконструкции.</p>
+</div>
+<h2>Интересные факты</h2>
+<ul class="facts">
+<li>7 bastionов из 9 сохранились</li>
+<li>Выдержала осаду 1812 года</li>
+<li>Площадь — около 25 га</li>
+<li>Сейчас здесь музей под открытым небом</li>
+</ul>
+<h2>Похожие памятники</h2>
+<div class="grid">
+<a class="card" data-cat="Крепости" href="/monument/brest/">
+<img src="/img/brest-1.jpg" alt="Брестская крепость" loading="lazy">
+<div class="card-body">
+<span class="badge">Крепости</span>
+<h2>Брестская крепость</h2>
+<p class="loc">📍 г. Брест</p>
+<p>Крупнейшая оборонительная крепость Российской империи, прославившаяся героической обороной в июне 1941 года.</p>
+</div>
+</a>
+</div>
+</main>
+<footer>Учебный проект — сайт на Java (com.sun.net.httpserver)</footer>
+</body>
+</html>
