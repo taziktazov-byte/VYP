@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<title>Большой театр оперы и балета — энциклопедия памятников Беларуси</title></head>
+<body>
+<header class="hero small">
+<a class="back" href="/">← Все памятники</a>
+<h1>Большой театр оперы и балета</h1>
+<p class="subtitle">г. Минск, пл. Парижской Коммуны</p>
+</header>
+<main class="article">
+<div class="gallery" id="gallery">
+<div class="gallery-main">
+<img id="gimg" src="/img/opera-1.jpg" alt="Большой театр оперы и балета">
+<button class="gnav prev" onclick="showPhoto(cur-1)" aria-label="Назад">‹</button>
+<button class="gnav next" onclick="showPhoto(cur+1)" aria-label="Вперёд">›</button>
+<span class="gcount" id="gcount">1 / 3</span>
+</div>
+<div class="thumbs">
+<img class="thumb active" data-i="0" src="/img/opera-1.jpg" onclick="showPhoto(0)" alt="фото 1">
+<img class="thumb" data-i="1" src="/img/opera-2.jpg" onclick="showPhoto(1)" alt="фото 2">
+<img class="thumb" data-i="2" src="/img/opera-3.jpg" onclick="showPhoto(2)" alt="фото 3">
+</div>
+</div>
+<script>
+const photos=['/img/opera-1.jpg','/img/opera-2.jpg','/img/opera-3.jpg'];
+let cur=0;
+function showPhoto(i){
+  if(photos.length<2)return;
+  cur=(i+photos.length)%photos.length;
+  document.getElementById('gimg').src=photos[cur];
+  document.getElementById('gcount').textContent=(cur+1)+' / '+photos.length;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('active',+t.dataset.i===cur));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')showPhoto(cur-1);
+  if(e.key==='ArrowRight')showPhoto(cur+1);
+});
+</script>
+<table class="facts-table">
+<tr><th>Категория</th><td>Современные достопримечательности</td></tr>
+<tr><th>Год постройки</th><td>1939 г.</td></tr>
+<tr><th>Статус</th><td>Действующий театр</td></tr>
+</table>
+<div class="text">
+<p>Здание построено в 1939 году по проекту архитектора Иосifa Лангбарда в духе конструктивизма с элементами монументализма.</p>
+<p>После войны театр реконструировали, сохранив исторический облик фасада.</p>
+<p>Здесь ставят оперы и балеты мирового репертуара, проходят гастроли звёзд.</p>
+</div>
+<h2>Интересные факты</h2>
+<ul class="facts">
+<li>Построен в 1939 году</li>
+<li>Архитектор — Иосиф Лангбард</li>
+<li>Зал вмещает около 1000 зрителей</li>
+<li>Площадь перед театром — пл. Парижской Коммуны</li>
+</ul>
+<h2>Похожие памятники</h2>
+<div class="grid">
+<a class="card" data-cat="Современные достопримечательности" href="/monument/natlib/">
+<img src="/img/natlib-1.jpg" alt="Национальная библиотека Беларуси" loading="lazy">
+<div class="card-body">
+<span class="badge">Современные достопримечательности</span>
+<h2>Национальная библиотека Беларуси</h2>
+<p class="loc">📍 г. Минск, пр. Независимости</p>
+<p>Футуристичное здание-«ромб» высотой 73 метра — визитная карточка современного Минска.</p>
+</div>
+</a>
+</div>
+</main>
+<footer>Учебный проект — сайт на Java (com.sun.net.httpserver)</footer>
+</body>
+</html>

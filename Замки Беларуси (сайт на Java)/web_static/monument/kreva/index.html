@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/style.css">
+<title>Замок в Крево — энциклопедия памятников Беларуси</title></head>
+<body>
+<header class="hero small">
+<a class="back" href="/">← Все памятники</a>
+<h1>Замок в Крево</h1>
+<p class="subtitle">агр. Крево, Сморгонский район, Гродненская область</p>
+</header>
+<main class="article">
+<div class="gallery" id="gallery">
+<div class="gallery-main">
+<img id="gimg" src="/img/kreva-1.jpg" alt="Замок в Крево">
+<button class="gnav prev" onclick="showPhoto(cur-1)" aria-label="Назад">‹</button>
+<button class="gnav next" onclick="showPhoto(cur+1)" aria-label="Вперёд">›</button>
+<span class="gcount" id="gcount">1 / 3</span>
+</div>
+<div class="thumbs">
+<img class="thumb active" data-i="0" src="/img/kreva-1.jpg" onclick="showPhoto(0)" alt="фото 1">
+<img class="thumb" data-i="1" src="/img/kreva-2.jpg" onclick="showPhoto(1)" alt="фото 2">
+<img class="thumb" data-i="2" src="/img/kreva-3.jpg" onclick="showPhoto(2)" alt="фото 3">
+</div>
+</div>
+<script>
+const photos=['/img/kreva-1.jpg','/img/kreva-2.jpg','/img/kreva-3.jpg'];
+let cur=0;
+function showPhoto(i){
+  if(photos.length<2)return;
+  cur=(i+photos.length)%photos.length;
+  document.getElementById('gimg').src=photos[cur];
+  document.getElementById('gcount').textContent=(cur+1)+' / '+photos.length;
+  document.querySelectorAll('.thumb').forEach(t=>t.classList.toggle('active',+t.dataset.i===cur));
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowLeft')showPhoto(cur-1);
+  if(e.key==='ArrowRight')showPhoto(cur+1);
+});
+</script>
+<table class="facts-table">
+<tr><th>Категория</th><td>Замки и дворцы</td></tr>
+<tr><th>Год постройки</th><td>XIV век (ок. 1300 г.)</td></tr>
+<tr><th>Статус</th><td>Руины, консервация</td></tr>
+</table>
+<div class="text">
+<p>Замок построен в начале XIV века, предположительно по приказу великого князя Гедимина.</p>
+<p>В 1505 году здесь скончался король польский и великий князь литовский Александр Ягеллончик.</p>
+<p>После многочисленных войн замок разрушался и восстанавливался, сегодня от него остались руины башен.</p>
+</div>
+<h2>Интересные факты</h2>
+<ul class="facts">
+<li>Круглая башня — редкость для Беларуси</li>
+<li>Связан со смертью Александра Ягеллончика</li>
+<li>Площадь замка — около 1,5 га</li>
+<li>Находится на берегу реки Кревянка</li>
+</ul>
+<h2>Похожие памятники</h2>
+<div class="grid">
+<a class="card" data-cat="Замки и дворцы" href="/monument/mir/">
+<img src="/img/mir-1.jpg" alt="Мирский замок" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Мирский замок</h2>
+<p class="loc">📍 пгт. Мир, Кореличский район, Гродненская область</p>
+<p>Замок в стиле белорусской готики и ренессанса с пятью разновысокими башнями — один из самых узнаваемых символов Беларуси.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/nesvizh/">
+<img src="/img/nesvizh-1.jpg" alt="Несвижский дворец-замок" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Несвижский дворец-замок</h2>
+<p class="loc">📍 г. Несвиж, Минская область</p>
+<p>Резиденция могущественного рода Радзивиллов — дворец с оборонительными башнями и валами, окружённый парком.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/lida/">
+<img src="/img/lida-1.jpg" alt="Лидский замок" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Лидский замок</h2>
+<p class="loc">📍 г. Лида, Гродненская область</p>
+<p>Мощная крепость Великого княжества Литовского с двумя башнями, построенная по приказу князя Гедимина.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/grodno/">
+<img src="/img/grodno-1.jpg" alt="Старый замок (Гродненский)" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Старый замок (Гродненский)</h2>
+<p class="loc">📍 г. Гродно, на берегу реки Неман</p>
+<p>Старейший замок Беларуси на высоком берегу Немана: от древней крепости до замка Витовта и дворца Стефана Батория.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/kossava/">
+<img src="/img/kossava-1.jpg" alt="Коссовский дворец (дворец Пусловских)" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Коссовский дворец (дворец Пусловских)</h2>
+<p class="loc">📍 агр. Коссово, Ивацевичский район, Брестская область</p>
+<p>Романтические руины дворца в неоготическом стиле, построенного для польского рода Пусловских.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/novogrudok/">
+<img src="/img/novogrudok-1.jpg" alt="Новогрудский замок" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Новогрудский замок</h2>
+<p class="loc">📍 г. Новогрудок, Гродненская область</p>
+<p>Руины замка на Замковой горе — некогда одной из главных крепостей Великого княжества Литовского.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/golshaany/">
+<img src="/img/golshaany-1.jpg" alt="Гольшанский замок" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Гольшанский замок</h2>
+<p class="loc">📍 агр. Гольшаны, Ошмянский район, Гродненская область</p>
+<p>Руины ренессансного замка Сапег — «белокаменной» жемчужины белорусского Возрождения.</p>
+</div>
+</a>
+<a class="card" data-cat="Замки и дворцы" href="/monument/ruzhany/">
+<img src="/img/ruzhany-1.jpg" alt="Ружанский дворец Сапег" loading="lazy">
+<div class="card-body">
+<span class="badge">Замки и дворцы</span>
+<h2>Ружанский дворец Сапег</h2>
+<p class="loc">📍 агр. Ружаны, Пружанский район, Брестская область</p>
+<p>Бывшая резиденция Сапег, которую называли «белорусским Версалем» — дворец с театром, оранжереей и парком.</p>
+</div>
+</a>
+</div>
+</main>
+<footer>Учебный проект — сайт на Java (com.sun.net.httpserver)</footer>
+</body>
+</html>
